@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#667eea">
+<link rel="icon" href="icons/icon-192.png">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexão+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #334155;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="70" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .date-title {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .motivation-quote {
+            font-size: 14px;
+            font-style: italic;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .content {
+            padding: 0;
+            padding-bottom: 80px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .mission-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .mission-item.completed {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+        }
+
+        .mission-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mission-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .mission-text {
+            flex: 1;
+        }
+
+        .mission-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: #1e293b;
+        }
+
+        .mission-description {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .complete-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .complete-btn:hover {
+            border-color: #28a745;
+            background: #f0f9ff;
+        }
+
+        .complete-btn.completed {
+            background: #28a745;
+            border-color: #28a745;
+            animation: checkPulse 0.6s ease;
+        }
+
+        @keyframes checkPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .check-icon {
+            color: white;
+            font-size: 18px;
+            display: none;
+        }
+
+        .complete-btn.completed .check-icon {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .achievement-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item.unlocked {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: #f59e0b;
+        }
+
+        .achievement-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+
+        .achievement-item.unlocked .achievement-icon {
+            opacity: 1;
+        }
+
+        .achievement-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 15px;
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            background: #f0f9ff;
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            pointer-events: none;
+            opacity: 0;
+            animation: celebrate 1s ease;
+        }
+
+        @keyframes celebrate {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="app-title">Conexão+</h1>
+            <p class="date-title" id="dateTitle">Missões de Hoje</p>
+            <p class="motivation-quote" id="motivationQuote">Pequenos gestos criam grandes laços</p>
+        </div>
+
+        <div class="content">
+            <!-- Aba Hoje -->
+            <div class="tab-content active" id="today-tab">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                
+                <div id="missionsList">
+                    <!-- Missões serão inseridas aqui -->
+                </div>
+            </div>
+
+            <!-- Aba Histórico -->
+            <div class="tab-content" id="history-tab">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCompleted">0</div>
+                        <div class="stat-label">Missões Completas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="streak">0</div>
+                        <div class="stat-label">Dias Seguidos</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <h3 style="margin-bottom: 15px; color: #1e293b;">Progresso Semanal</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: end; height: 100px; gap: 8px;">
+                        <div style="background: #667eea; width: 20px; height: 60%; border-radius: 4px;"></div>
+                        <div style="background: #667eea; width: 20px; height: 80%; border-radius: 4px;"></div>
+                        <div style="background: #667eea; width: 20px; height: 40%; border-radius: 4px;"></div>
+                        <div style="background: #667eea; width: 20px; height: 90%; border-radius: 4px;"></div>
+                        <div style="background: #667eea; width: 20px; height: 70%; border-radius: 4px;"></div>
+                        <div style="background: #667eea; width: 20px; height: 100%; border-radius: 4px;"></div>
+                        <div style="background: #e2e8f0; width: 20px; height: 30%; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba Conquistas -->
+            <div class="tab-content" id="achievements-tab">
+                <div class="achievement-grid" id="achievementsList">
+                    <!-- Conquistas serão inseridas aqui -->
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('today')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Hoje</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('history')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Histórico</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('achievements')">
+                <div class="nav-icon">🏆</div>
+                <div class="nav-label">Conquistas</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+// Registrar Service Worker
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker registrado!"))
+    .catch(err => console.log("Erro ao registrar Service Worker:", err));
+}
+
+        // Dados das missões
+        const missions = [
+            {
+                id: 1,
+                title: "Desejar bom dia",
+                description: "Mande uma mensagem carinhosa para alguém",
+                icon: "☀️",
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Perguntar como está",
+                description: "Demonstre interesse genuíno por um amigo",
+                icon: "💭",
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Ligar para família",
+                description: "Faça uma ligação para um parente querido",
+                icon: "📞",
+                completed: false
+            },
+            {
+                id: 4,
+                title: "Elogiar alguém",
+                description: "Faça um elogio sincero para uma pessoa",
+                icon: "💝",
+                completed: false
+            },
+            {
+                id: 5,
+                title: "Agradecer",
+                description: "Expresse gratidão por algo que recebeu",
+                icon: "🙏",
+                completed: false
+            }
+        ];
+
+        // Conquistas
+        const achievements = [
+            { id: 1, title: "Primeiro Passo", icon: "🌟", unlocked: false, requirement: 1 },
+            { id: 2, title: "Sociável", icon: "🤝", unlocked: false, requirement: 5 },
+            { id: 3, title: "Conectado", icon: "💫", unlocked: false, requirement: 10 },
+            { id: 4, title: "Influenciador", icon: "🎯", unlocked: false, requirement: 15 },
+            { id: 5, title: "Embaixador", icon: "👑", unlocked: false, requirement: 25 },
+            { id: 6, title: "Lenda", icon: "🏆", unlocked: false, requirement: 50 }
+        ];
+
+        // Frases motivacionais
+        const motivationalQuotes = [
+            "Pequenos gestos criam grandes laços",
+            "Cada conexão importa",
+            "Seja a razão do sorriso de alguém",
+            "Gentileza é contagiosa",
+            "Relacionamentos são nossa maior riqueza",
+            "Um gesto vale mais que mil palavras"
+        ];
+
+        let completedToday = 0;
+        let totalCompleted = parseInt(localStorage.getItem('totalCompleted') || '0');
+        let streak = parseInt(localStorage.getItem('streak') || '0');
+
+        // Inicializar app
+        function initApp() {
+            updateDate();
+            renderMissions();
+            renderAchievements();
+            updateStats();
+            updateProgress();
+            
+            // Frase motivacional aleatória
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            document.getElementById('motivationQuote').textContent = randomQuote;
+        }
+
+        // Atualizar data
+        function updateDate() {
+            const today = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateStr = today.toLocaleDateString('pt-BR', options);
+            document.getElementById('dateTitle').textContent = `Missões de ${dateStr}`;
+        }
+
+        // Renderizar missões
+        function renderMissions() {
+            const container = document.getElementById('missionsList');
+            container.innerHTML = '';
+
+            missions.forEach(mission => {
+                const missionEl = document.createElement('div');
+                missionEl.className = `mission-item ${mission.completed ? 'completed' : ''}`;
+                
+                missionEl.innerHTML = `
+                    <div class="mission-content">
+                        <div class="mission-icon">${mission.icon}</div>
+                        <div class="mission-text">
+                            <div class="mission-title">${mission.title}</div>
+                            <div class="mission-description">${mission.description}</div>
+                        </div>
+                        <div class="complete-btn ${mission.completed ? 'completed' : ''}" 
+                             onclick="toggleMission(${mission.id})">
+                            <span class="check-icon">✓</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(missionEl);
+            });
+        }
+
+        // Alternar missão
+        function toggleMission(id) {
+            const mission = missions.find(m => m.id === id);
+            if (!mission) return;
+
+            mission.completed = !mission.completed;
+            
+            if (mission.completed) {
+                completedToday++;
+                totalCompleted++;
+                showCelebration();
+                checkAchievements();
+            } else {
+                completedToday--;
+                totalCompleted--;
+            }
+
+            localStorage.setItem('totalCompleted', totalCompleted.toString());
+            
+            renderMissions();
+            updateProgress();
+            updateStats();
+            renderAchievements();
+        }
+
+        // Mostrar celebração
+        function showCelebration() {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = '🎉';
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                document.body.removeChild(celebration);
+            }, 1000);
+        }
+
+        // Verificar conquistas
+        function checkAchievements() {
+            achievements.forEach(achievement => {
+                if (!achievement.unlocked && totalCompleted >= achievement.requirement) {
+                    achievement.unlocked = true;
+                    showAchievementUnlocked(achievement);
+                }
+            });
+        }
+
+        // Mostrar conquista desbloqueada
+        function showAchievementUnlocked(achievement) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = achievement.icon;
+            celebration.style.fontSize = '80px';
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                document.body.removeChild(celebration);
+            }, 1500);
+        }
+
+        // Atualizar progresso
+        function updateProgress() {
+            const progress = (completedToday / missions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            document.getElementById('totalCompleted').textContent = totalCompleted;
+            document.getElementById('streak').textContent = streak;
+        }
+
+        // Renderizar conquistas
+        function renderAchievements() {
+            const container = document.getElementById('achievementsList');
+            container.innerHTML = '';
+
+            achievements.forEach(achievement => {
+                const achievementEl = document.createElement('div');
+                achievementEl.className = `achievement-item ${achievement.unlocked ? 'unlocked' : ''}`;
+                
+                achievementEl.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-title">${achievement.title}</div>
+                `;
+                
+                container.appendChild(achievementEl);
+            });
+        }
+
+        // Trocar aba
+        function switchTab(tabName) {
+            // Remover active de todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+
+            // Ativar aba selecionada
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ca115f377812fd',t:'MTc1NzQ1NjM3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
